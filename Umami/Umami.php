@@ -8,12 +8,7 @@ use Illuminate\Support\HtmlString;
 
 class Umami extends Extension 
 {
-    /**
-     * Get all the configuration for the extension
-     * 
-     * @param array $values
-     * @return array
-     */
+
     public function getConfig($values = [])
     {
         return [
@@ -31,12 +26,12 @@ class Umami extends Extension
     public function boot()
     {
         Event::listen('head', function () {
-            $measurementId = trim((string) $this->config('website_id'));
-            if ($measurementId === '') {
+            $websiteId = trim((string) $this->config('website_id'));
+            if ($websiteId === '') {
                 return;
             }
 
-            $id = e($measurementId);
+            $id = e($websiteId);
             $head = '<script defer src="https://cloud.umami.is/script.js" data-website-id="' . $id . '"></script>';
 
             return ['view' => new HtmlString($head)];
